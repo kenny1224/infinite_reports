@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent 賦能與內部平台資源協作會議</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <strong>日盛台駿</strong>
+        <span>專案報告</span>
+      </div>
+      <div class="toolbar compact">
+        <button type="button" id="toggleSidebar" aria-label="收合目錄">☰</button>
+        <button type="button" data-filter="all" class="active">全部</button>
+        <button type="button" data-filter="decision">決策頁</button>
+        <button type="button" data-filter="risk">風險頁</button>
+      </div>
+      <label class="tag-filter">
+        <span>標籤</span>
+        <select id="tagSelect" aria-label="依 tag 篩選"></select>
+      </label>
+      <nav id="toc" aria-label="報告章節目錄"></nav>
+    </aside>
+
+    <main class="viewer">
+      <header class="topbar">
+        <div>
+          <p id="sectionLabel"></p>
+          <h1 id="pageTitle"></h1>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="prevBtn" aria-label="上一頁">‹</button>
+          <span id="pageCounter"></span>
+          <button type="button" id="nextBtn" aria-label="下一頁">›</button>
+          <button type="button" id="zoomBtn" aria-label="放大或縮小圖片">＋</button>
+          <button type="button" id="fullscreenBtn" aria-label="全螢幕">⛶</button>
+        </div>
+      </header>
+      <section class="slide-stage" id="slideStage">
+        <img id="slideImage" alt="">
+      </section>
+      <footer class="download-row">
+        <a href="downloads/project-report.pdf" download>PDF</a>
+        <a href="downloads/report-summary.txt" download>摘要</a>
+        <a href="downloads/report-prompt-pack.md" download>Prompt 包</a>
+        <button type="button" id="exportNotes">匯出筆記</button>
+      </footer>
+    </main>
+
+    <aside class="inspector" id="inspector">
+      <button type="button" id="toggleInspector" aria-label="收合資訊欄">›</button>
+      <section>
+        <h2>一句話重點</h2>
+        <p id="takeaway"></p>
+      </section>
+      <section>
+        <h2>講稿摘要</h2>
+        <p id="speakerNote"></p>
+      </section>
+      <section class="meta-grid">
+        <div><span>證據等級</span><strong id="evidenceLevel"></strong></div>
+        <div><span>決策關聯</span><strong id="decisionRelevance"></strong></div>
+      </section>
+      <section>
+        <h2>標籤</h2>
+        <div id="tags"></div>
+      </section>
+      <section>
+        <h2>Q&A</h2>
+        <p class="question" id="likelyQuestion"></p>
+        <p id="suggestedAnswer"></p>
+      </section>
+      <section>
+        <h2>筆記</h2>
+        <textarea id="readerNote"></textarea>
+        <p class="save-state" id="saveState">尚未輸入</p>
+      </section>
+    </aside>
+  </div>
+  <script src="assets/embedded-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
